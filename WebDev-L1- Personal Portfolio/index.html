@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya Rajput — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1115;
+    --surface:#171a21;
+    --border:rgba(255,255,255,0.08);
+    --text:#eaecef;
+    --muted:#9aa0ab;
+    --accent:#5eead4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,17,21,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-wrap{
+    max-width:1000px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 24px;
+  }
+  .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:20px;}
+  .brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:15px;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+
+  section{max-width:1000px;margin:0 auto;padding:100px 24px;}
+
+  /* HERO */
+  .hero{
+    display:flex;align-items:center;gap:48px;
+    min-height:80vh;padding-top:60px;
+  }
+  .avatar{
+    width:160px;height:160px;border-radius:50%;
+    background:linear-gradient(135deg,#5eead4,#2563eb);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;font-weight:800;font-size:48px;
+    color:#0f1115;flex-shrink:0;
+    border:4px solid var(--surface);
+  }
+  .hero h1{
+    font-family:'Poppins',sans-serif;font-size:44px;font-weight:800;
+    margin-bottom:8px;letter-spacing:-1px;
+  }
+  .hero .role{
+    color:var(--accent);font-weight:600;font-size:18px;margin-bottom:16px;
+  }
+  .hero p{color:var(--muted);max-width:480px;font-size:16px;}
+
+  /* SECTION HEADING */
+  .eyebrow{
+    color:var(--accent);text-transform:uppercase;font-size:13px;
+    font-weight:700;letter-spacing:2px;margin-bottom:8px;display:block;
+  }
+  h2{
+    font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;
+    margin-bottom:32px;
+  }
+
+  /* ABOUT */
+  .about p{color:var(--muted);font-size:17px;max-width:640px;}
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:16px;
+  }
+  .skill-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:18px;text-align:center;
+    font-weight:600;font-size:15px;transition:transform .2s,border-color .2s;
+  }
+  .skill-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+
+  /* PROJECTS */
+  .projects-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+  }
+  .project-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:16px;padding:28px;
+  }
+  .project-card h3{
+    font-family:'Poppins',sans-serif;font-size:20px;margin-bottom:10px;
+  }
+  .project-card p{color:var(--muted);font-size:14.5px;margin-bottom:20px;min-height:44px;}
+  .project-card a{
+    color:var(--accent);font-weight:600;font-size:14px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:48px;text-align:center;
+  }
+  .contact-box p{color:var(--muted);margin-bottom:24px;}
+  .contact-links{
+    display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  }
+  .contact-links a{
+    background:rgba(94,234,212,0.1);border:1px solid var(--accent);
+    color:var(--accent);padding:10px 22px;border-radius:100px;
+    font-weight:600;font-size:14px;
+  }
+
+  footer{
+    text-align:center;padding:32px;color:var(--muted);
+    font-size:13px;border-top:1px solid var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:700px){
+    .hero{flex-direction:column;text-align:center;padding-top:40px;min-height:auto;}
+    .hero h1{font-size:32px;}
+    .nav-links{gap:16px;}
+    .nav-links a{font-size:13px;}
+    section{padding:70px 20px;}
+    h2{font-size:26px;}
+    .contact-box{padding:32px 20px;}
+  }
+  @media (max-width:420px){
+    .nav-wrap{flex-direction:column;gap:12px;padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <div class="brand">KAVYA<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="avatar">KR</div>
+  <div>
+    <h1>Kavya Rajput</h1>
+    <div class="role">B.Tech Student | Tech Enthusiast | Problem Solver</div>
+    <p>Innovating with AI and Code — passionate about technology and continuous learning,
+    building skills in modern AI/ML and web technologies.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <span class="eyebrow">Get to know me</span>
+  <h2>About Me</h2>
+  <p>I'm a Second-year B.Tech CSE (AI &amp; ML) student at GLA University, specializing in Artificial
+  Intelligence and Machine Learning with Microsoft Azure certifications. I enjoy building AI-driven
+  projects and modern, responsive web interfaces, and I'm always exploring new tools to grow as a developer.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="eyebrow">What I work with</span>
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">HTML5</div>
+    <div class="skill-card">CSS3</div>
+    <div class="skill-card">JavaScript</div>
+    <div class="skill-card">Python</div>
+    <div class="skill-card">Machine Learning</div>
+    <div class="skill-card">Microsoft Azure</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="eyebrow">Recent work</span>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>AI / NLP Project</h3>
+      <p>Add your actual project title and description here — e.g. from your Projects page.</p>
+      <a href="https://github.com/KAVYA-29-ai" target="_blank">GitHub Repo →</a>
+    </div>
+    <div class="project-card">
+      <h3>Web Development Project</h3>
+      <p>Add your actual project title and description here — e.g. from your Projects page.</p>
+      <a href="https://github.com/KAVYA-29-ai" target="_blank">GitHub Repo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="eyebrow">Let's connect</span>
+  <h2>Contact</h2>
+  <div class="contact-box">
+    <p>Kavya Rajput — xxerror707@gmail.com</p>
+    <div class="contact-links">
+      <a href="https://github.com/KAVYA-29-ai" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/kavya-rajput-431055370/" target="_blank">LinkedIn</a>
+      <a href="mailto:xxerror707@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Kavya Rajput. Built with HTML & CSS.</footer>
+
+</body>
+</html>
